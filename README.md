@@ -23,6 +23,38 @@ I built this project to push past "hello world" Rust and exercise the parts of t
 - `tracing` — structured logging
 - `criterion` and `proptest` (dev) — benchmarks and property tests
 
+# Build & Run
+
+The project builds with stock `cargo`. A release build is strongly recommended — debug builds are too slow once the population grows past a few hundred.
+
+```bash
+# Default run — opens a window at 1280x800
+cargo run --release
+
+# Visually tuned demo preset at 4x speed
+cargo run --release -- --demo --speed 4
+
+# Reproducible run with a fixed seed
+cargo run --release -- --seed 42
+
+# Headless mode (no rendering, runs the sim and logs stats)
+cargo run --release --bin headless -- --ticks 100000
+
+# Load a previous save
+cargo run --release -- --load neuroxidize_save.bin
+```
+
+There is also a `demo.sh` helper script that wraps the common demo flows:
+
+```bash
+./demo.sh           # fresh demo run at 4x speed
+./demo.sh bake      # pre-bake checkpoints at generations 1, 50, 500, 5000
+./demo.sh gen 500   # open the gen-500 checkpoint
+./demo.sh latest    # open the highest-numbered checkpoint
+```
+
+In-window controls: click a creature to open its brain inspector, use the on-screen panel to pause/resume, adjust speed, and save/load.
+
 # Useful Websites
 
 - [The Rust Programming Language Book](https://doc.rust-lang.org/book/)
