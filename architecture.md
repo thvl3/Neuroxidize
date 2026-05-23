@@ -453,7 +453,7 @@ Use `clap` derive for argument parsing.
 
 ---
 
-## 14. Implementation Order (suggested for Claude Code)
+## 14. Implementation Order
 
 This is the order to build in. Each stage should compile and run before the next.
 
@@ -601,4 +601,4 @@ harness = false
 
 ---
 
-*End of architecture document. Feed this to Claude Code along with a directive like "Build Stage 1 of ARCHITECTURE.md" to start.*
+*End of architecture document.*
